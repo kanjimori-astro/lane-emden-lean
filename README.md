@@ -11,6 +11,10 @@ $$
 
 This project proves that the normalized germ is elementary if and only if it is Liouvillian over $\mathbb{C}(x)$, and that this happens exactly for $n\in\{0,1,5\}$.
 
+The human-readable proof follows. KM has read the article through Lemma 3.6 and has repeatedly asked ChatGPT to make the exposition easier to follow. The remaining sections will be harder to read.
+
+[Japanese](lane-emden-ja-github.pdf) / [English](lane-emden-en-github.pdf)
+
 ## Try the main result
 
 ```lean
