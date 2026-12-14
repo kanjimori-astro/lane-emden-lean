@@ -1,6 +1,6 @@
 # Lane–Emden in Lean 4
 
-[日本語](README.ja.md) · [Main theorem](LaneEmden/MainTheorem.lean) · [Examples](CheckMain.lean) · [Axiom audit](Audit.lean)
+[Main theorem](LaneEmden/MainTheorem.lean) · [Examples](CheckMain.lean) · [Axiom audit](Audit.lean)
 
 For every real index $n$, the Lane–Emden equation has a unique regular solution germ at the center with the normalization
 
