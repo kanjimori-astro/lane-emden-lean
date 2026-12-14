@@ -1,0 +1,37 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: false
+      - name: Fetch the Mathlib modules used by the proof
+        shell: bash
+        run: |
+          mapfile -t modules < imports.txt
+          lake exe cache get "${modules[@]}"
+      - name: Build the Lean library
+        run: lake build LaneEmden
+      - name: Check the theorem statements and examples
+        run: lake env lean -DwarningAsError=true CheckMain.lean
+      - name: Check axiom dependencies
+        shell: bash
+        run: |
+          set -eo pipefail
+          lake env lean -DwarningAsError=true Audit.lean | tee axioms.log
+          python3 scripts/check_axioms.py axioms.log
